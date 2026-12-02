@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shernika S S — Portfolio</title>
+  <meta name="description" content="Portfolio of Shernika S S — 3rd Year B.Tech Information Technology student, full-stack developer, IoT builder, and SEO writer.">
+
+  <!-- Set theme and splash state before first paint to prevent any flash -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeKey = 'shernika-theme-choice';
+      var splashKey = 'shernika-splash-shown';
+      var savedTheme = null;
+      var splashShown = false;
+
+      try {
+        savedTheme = localStorage.getItem(themeKey);
+      } catch (e) {}
+
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var activeTheme = (savedTheme === 'dark' || savedTheme === 'light')
+        ? savedTheme
+        : (prefersDark ? 'dark' : 'light');
+
+      root.setAttribute('data-theme', activeTheme);
+      root.classList.add(activeTheme === 'dark' ? 'theme-dark' : 'theme-light');
+
+      try {
+        splashShown = sessionStorage.getItem(splashKey) === 'true';
+      } catch (e) {}
+
+      if (!splashShown) {
+        root.classList.add('splash-active', 'splash-scroll-lock');
+      } else {
+        root.classList.add('home-revealed');
+      }
+    })();
+  </script>
+  
+  <!-- Google Fonts: Bricolage Grotesque & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Site-wide Animated Bubble Background -->
+  <div id="bubble-bg" class="bubble-bg" aria-hidden="true"></div>
+
+  <!-- Intro Splash Screen -->
+  <div id="intro-splash" class="intro-splash" role="status" aria-live="polite" aria-label="Welcome to the portfolio of Shernika S S">
+    <div class="intro-splash-inner">
+      <p class="intro-splash-text">
+        <span id="splash-typed"></span><span class="intro-splash-caret" id="splash-caret" aria-hidden="true">|</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <a href="#hero" class="brand-link" aria-label="Shernika S S Home">
+          <span class="brand-name">Shernika S S</span><span class="gold-dot">.</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#experience" class="nav-item">Experience</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#achievements" class="nav-item">Achievements</a>
+        <a href="#education" class="nav-item">Education</a>
+        <a href="#gallery" class="nav-item">Images</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="theme-switch-wrapper" role="group" aria-label="Theme selector">
+        <button type="button" class="theme-btn" id="theme-light-btn" aria-pressed="false" title="Switch to Light Theme">
+          <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span>Light</span>
+        </button>
+        <button type="button" class="theme-btn" id="theme-dark-btn" aria-pressed="false" title="Switch to Dark Theme">
+          <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="section hero-section" id="hero">
+      <div class="deco-circle deco-hero-1" aria-hidden="true"></div>
+      <div class="deco-circle deco-hero-2" aria-hidden="true"></div>
+      
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="badge-pill">
+            <span class="badge-dot" aria-hidden="true"></span>
+            B.Tech IT Student, 3rd Year
+          </div>
+          <h1 class="hero-heading">
+            Hi, I'm <span class="text-gold">Shernika S S</span>. I build useful software and write for the web.
+          </h1>
+          <p class="hero-desc">
+            A self-driven IT student who builds full-stack apps, IoT prototypes and AI tools for real problems in farming, small shops and disaster relief. I also write SEO content and support digital marketing as an intern, and I lead student chapters on campus.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="btn-hire-me">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Hire me</span>
+            </a>
+            <a href="Shernika_S_S_Resume.pdf" class="btn btn-surface" download="Shernika_S_S_Resume.pdf" id="btn-resume">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="https://www.linkedin.com/in/shernikass06" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/shernika06-ux" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrapper">
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <!-- Portrait photo with graceful fallback -->
+              <img src="photo.jpg" alt="Shernika S S — Portrait" class="photo-img" id="profile-img" onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';">
+              <div class="photo-placeholder" id="photo-fallback">
+                <span class="photo-letter">S</span>
+                <span class="photo-label">Your photo goes here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="deco-circle deco-about" aria-hidden="true"></div>
+      
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">About</h2>
+          <div class="gold-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-card card reveal">
+          <p class="about-text">
+            I'm a third-year Information Technology student at St. Xavier's Catholic College of Engineering, Nagercoil, and a full-stack developer in progress. I like turning everyday problems into working products: a dashboard for every person in a supply chain, a bot for a kirana shop owner, a mesh network that still works when phone towers do not.
+          </p>
+          <p class="about-text">
+            Beyond code, I lead and organise: I am Vice-Chairperson of IEEE WIE, Joint Treasurer of the BRIGITZ Association of IT, and an IEEE STEM Champion 2026. I have organised four IEEE Spectrum Talk webinars, built event apps, and won 1st Prize at the Dream2Reality Idea Competition.
+          </p>
+          <div class="chips-group">
+            <span class="chip">React + TypeScript</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Java</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">HTML · CSS · JavaScript</span>
+            <span class="chip">ESP32 / IoT</span>
+            <span class="chip">LoRa mesh</span>
+            <span class="chip">AI-powered apps</span>
+            <span class="chip">SEO writing</span>
+            <span class="chip">Digital marketing</span>
+          </div>
+        </div>
+
+        <div class="stats-grid reveal-stagger">
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+            </div>
+            <div class="stat-label">Dream2Reality 2026</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="26" data-suffix=" of 147">26 of 147</span>
+            </div>
+            <div class="stat-label">IEEE STEM Champions worldwide, 2026</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="4">4</span>
+            </div>
+            <div class="stat-label">IEEE Spectrum Talks organised</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="7" data-suffix="+">7+</span>
+            </div>
+            <div class="stat-label">Hackathons and idea competitions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience-section" id="experience">
+      <div class="deco-circle deco-exp" aria-hidden="true"></div>
+      
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Experience</h2>
+          <div class="gold-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="experience-layout">
+          <!-- Vertical Timeline (Newest First) -->
+          <div class="timeline" id="experience-timeline">
+            <div class="timeline-line" aria-hidden="true"></div>
+
+            <!-- 1. Vice-Chairperson, IEEE WIE -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">2026–27</span>
+                  <span class="card-label">LEADERSHIP · SXCCE</span>
+                </div>
+                <h3 class="card-title">Vice-Chairperson, IEEE WIE Student Branch Affinity Group (SBA 62851)</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Selected as Vice-Chairperson for the 2026–27 term.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Conducted the Engineering Failure Analysis Challenge and the "Fact or Myth?" activity at Engineers' Day 2026 (12 Sep 2026, 85 students in 9 teams, about 4 hours of continuous coordination).</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Delivered the Vote of Thanks at IEEE Teachers' Day 2026 and took part in the IEEE WIE Orphanage Visit 2026 (15 Aug 2026, Vimala Bala Bahavan for Girls, Marthandam).</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 2. Organiser, IEEE Spectrum Talk Series -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">Aug to Nov 2026</span>
+                  <span class="card-label">ORGANISER · IEEE STB-62851</span>
+                </div>
+                <h3 class="card-title">Organiser, IEEE Spectrum Talk Series 1.3 to 1.6</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Organised four online technical webinars: 1.3 (29 Aug 2026), 1.4 (26 Sep 2026), 1.5 (31 Oct 2026), and 1.6 (28 Nov 2026).</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>For 1.4, coordinated for the first time with an international speaker (Dr. Sara Aziz). Later editions hosted speakers from Singapore and the Netherlands.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Handled planning, speaker outreach, programme flow and student-speaker coordination.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 3. Joint Treasurer, BRIGITZ -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">2026–27 (earlier Executive Member)</span>
+                  <span class="card-label">TREASURY &amp; EVENTS · SXCCE</span>
+                </div>
+                <h3 class="card-title">Joint Treasurer, BRIGITZ Association of IT</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Part of the team behind the department inauguration and the department symposium.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Conducted a technical debugging game at the BRIGITZ Symposium (participants fixed faulty problem statements under time limits).</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Co-hosted Brainstormers Battle (video-based quiz with a virtual selector) at the department inauguration, and coordinated the WWW Day web-design competition as Student Coordinator.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 4. IEEE STEM Champion 2026 (Highlighted) -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot timeline-dot-highlight" aria-hidden="true"></span>
+              <div class="card exp-card exp-card-highlight">
+                <div class="exp-header">
+                  <span class="date-tag">2026</span>
+                  <span class="highlight-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span>Key Recognition · IEEE TryEngineering</span>
+                  </span>
+                </div>
+                <h3 class="card-title">IEEE STEM Champion 2026, IEEE TryEngineering</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Selected among 26 volunteers worldwide out of 147 applications; recognised at the IEEE STEM Summit 2026.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Responsible for pre-university STEM outreach (school visits and hands-on activities).</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 5. Intern, EIT Chennai -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">30-day internship · 2026</span>
+                  <span class="card-label">INTERN · CHENNAI</span>
+                </div>
+                <h3 class="card-title">Intern, SEO Writing, Digital Marketing and Full Stack Development @ Ethical Intelligent Technologies LLP (EIT)</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Wrote SEO blog articles and learned keyword optimisation and content strategy.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Built a secure Student and Teacher Authentication System using Java, Spring Boot, Maven, IntelliJ IDEA, MySQL, HTML, CSS and JavaScript.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 6. Developer and Organiser, IEEE Welcome Back 2026 -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">8 Aug 2026</span>
+                  <span class="card-label">DEVELOPER &amp; ORGANISER · IEEE</span>
+                </div>
+                <h3 class="card-title">Developer and Organiser, IEEE Welcome Back 2026</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Built the event web app (team registration, quiz flow, result tracking, leaderboard) with React, TypeScript, TanStack Start, Tailwind CSS, Supabase and Vercel for about 200 participants.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 7. Member and Volunteer, IEEE STB-62851 -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">2025 onwards</span>
+                  <span class="card-label">VOLUNTEER · SXCCE</span>
+                </div>
+                <h3 class="card-title">Member and Volunteer, IEEE STB-62851, SXCCE</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Welcome Speaker at the IEEE technical gathering (14 Oct 2025), compere at technical gatherings and International Day of Light 2026 (16 May 2026).</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Card: Soft Skills (Unchanged) -->
+          <div class="card exp-card soft-skills-card reveal">
+            <h3 class="card-title">Soft Skills</h3>
+            <div class="chips-group">
+              <span class="chip">Leadership</span>
+              <span class="chip">Treasury and planning</span>
+              <span class="chip">Teamwork</span>
+              <span class="chip">Event coordination</span>
+              <span class="chip">Communication</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects Section -->
+    <section class="section projects-section" id="projects">
+      <div class="deco-circle deco-projects" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Selected Projects</h2>
+          <div class="gold-bar" aria-hidden="true"></div>
+        </div>
+
+        <!-- Project Filter Chips -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="filter-chip" data-filter="iot" aria-pressed="false">IoT</button>
+          <button type="button" class="filter-chip" data-filter="ai" aria-pressed="false">AI</button>
+        </div>
+
+        <div class="projects-grid reveal-stagger" id="projects-grid">
+          <!-- Existing Project 1 -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-harvest-zero" tabindex="0" role="button" aria-label="View details for Harvest Zero">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Harvest Zero</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Judged project</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                AI-powered agricultural supply chain platform with five dashboards: farmer, transport, cold storage, buyer and admin.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Full-stack &amp; multi-role dashboard architecture</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">React</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">AI</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-harvest-zero">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Existing Project 2 -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-bizai" tabindex="0" role="button" aria-label="View details for BizAI (KadaiBot)">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">BizAI (KadaiBot)</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Hackathon</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Smart shop management platform for kirana and MSME owners.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Product design &amp; full-stack implementation</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">AI</span>
+                <span class="tech-chip">React</span>
+                <span class="tech-chip">MSME</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-bizai">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Existing Project 3 -->
+          <article class="card project-card reveal modal-trigger" data-category="iot" data-modal-id="proj-shadow-network" tabindex="0" role="button" aria-label="View details for Emergency Shadow Network">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Emergency Shadow Network</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2025–2026</span>
+                  <span class="project-tag">Mesh + LoRa</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Disaster communication and GPS rescue system built on mesh nodes and LoRa.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Hybrid Wi-Fi + LoRa mesh architecture &amp; expo presenter</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">LoRa</span>
+                <span class="tech-chip">Wi-Fi Mesh</span>
+                <span class="tech-chip">GPS</span>
+                <span class="tech-chip">IoT</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-shadow-network">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Existing Project 4 -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-opportunity-portal" tabindex="0" role="button" aria-label="View details for Student Opportunity Portal">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Student Opportunity Portal</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">CapeXtreme Round 2</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                AI-powered unified portal that gathers student opportunities in one place.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Full-stack developer &amp; finalist team builder</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">AI</span>
+                <span class="tech-chip">Web Scraping</span>
+                <span class="tech-chip">React</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-opportunity-portal">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Existing Project 5 -->
+          <article class="card project-card reveal modal-trigger" data-category="iot" data-modal-id="proj-drying-assistant" tabindex="0" role="button" aria-label="View details for Smart Clothes Drying Assistant">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Smart Clothes Drying Assistant</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Arduino contest</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                ESP32-based IoT assistant that helps decide when and where clothes should dry.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Embedded sensing &amp; automation prototyping</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">ESP32</span>
+                <span class="tech-chip">Arduino</span>
+                <span class="tech-chip">IoT</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-drying-assistant">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Existing Project 6 -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-assignment-tracker" tabindex="0" role="button" aria-label="View details for AI Assignment Tracker">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">AI Assignment Tracker</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">FastAPI · React</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                FastAPI backend with a React TypeScript front end and role-based authentication.
+              </p>
+              <p class="project-role"><strong>My role:</strong> End-to-end backend API &amp; frontend developer</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">FastAPI</span>
+                <span class="tech-chip">React</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">AI</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-assignment-tracker">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Existing Project 7 -->
+          <article class="card project-card reveal modal-trigger" data-category="web" data-modal-id="proj-sxcce-portal" tabindex="0" role="button" aria-label="View details for SXCCE Assignment Portal">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">SXCCE Assignment Portal</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Spring Boot</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Role-based Spring Boot web app for assignment submission and grading.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Java Spring Boot &amp; MySQL authentication developer</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Java</span>
+                <span class="tech-chip">Spring Boot</span>
+                <span class="tech-chip">MySQL</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-sxcce-portal">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Existing Project 8 -->
+          <article class="card project-card reveal modal-trigger" data-category="ai" data-modal-id="proj-neuromorphic" tabindex="0" role="button" aria-label="View details for Neuromorphic Computing">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Neuromorphic Computing</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Seminar</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Part II technical seminar on badminton tracking with event cameras, bridged to a healthcare application.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Technical researcher &amp; seminar presenter</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Event Cameras</span>
+                <span class="tech-chip">Neuromorphic AI</span>
+                <span class="tech-chip">Healthcare</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-neuromorphic">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- New Project 1: AeroGuard -->
+          <article class="card project-card reveal modal-trigger" data-category="iot ai web" data-modal-id="proj-aeroguard" tabindex="0" role="button" aria-label="View details for AeroGuard">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">AeroGuard</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">MSME Idea Hackathon 2026</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Biomimetic, propeller-free, bird-inspired autonomous platform for industrial air monitoring and sampling. (Simulation stage.)
+              </p>
+              <p class="project-role"><strong>My role:</strong> System concept, sensor integration &amp; React dashboard design</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">ESP32</span>
+                <span class="tech-chip">Sensors</span>
+                <span class="tech-chip">Camera Nav</span>
+                <span class="tech-chip">React</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-aeroguard">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- New Project 2: SkillFox -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-skillfox" tabindex="0" role="button" aria-label="View details for SkillFox">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">SkillFox</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Campus Elevate Hackathon '26</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                AI-based platform that identifies placement skill gaps; full-stack app built and deployed on Vercel in 6 hours.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Full-stack rapid prototyping &amp; Vercel deployment</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">AI</span>
+                <span class="tech-chip">Full-Stack</span>
+                <span class="tech-chip">Vercel</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-skillfox">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- New Project 3: IEEE Welcome Back Quiz App -->
+          <article class="card project-card reveal modal-trigger" data-category="web" data-modal-id="proj-welcome-back" tabindex="0" role="button" aria-label="View details for IEEE Welcome Back Quiz App">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">IEEE Welcome Back Quiz App</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Event Web App</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Team registration, quiz flow, result tracking, and live leaderboard built for ~200 participants at IEEE Welcome Back 2026.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Developer &amp; event organiser</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">React</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">TanStack Start</span>
+                <span class="tech-chip">Supabase</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-welcome-back">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- New Project 4: Smart Home Automation -->
+          <article class="card project-card reveal modal-trigger" data-category="iot ai" data-modal-id="proj-smart-home" tabindex="0" role="button" aria-label="View details for Smart Home Automation">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Smart Home Automation</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">IEEE SSCS Arduino Challenge</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Automatic clothes-drying rack, touch-sensor door and lights, and ML-based drying estimate.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Hardware automation &amp; ML drying estimation</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Arduino</span>
+                <span class="tech-chip">Touch Sensors</span>
+                <span class="tech-chip">ML</span>
+                <span class="tech-chip">IoT</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-smart-home">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section (Full Redesign) -->
+    <section class="section achievements-section" id="achievements">
+      <div class="deco-circle deco-achieve" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Achievements</h2>
+          <div class="gold-bar" aria-hidden="true"></div>
+        </div>
+
+        <!-- F1. Spotlight Row -->
+        <div class="spotlight-grid reveal-stagger">
+          <!-- Spotlight 1 -->
+          <article class="card spotlight-card reveal modal-trigger" data-modal-id="spot-dream2reality" tabindex="0" role="button" aria-label="View details for 1st Prize, Dream2Reality Idea Competition">
+            <div class="spotlight-top">
+              <div class="spotlight-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </div>
+              <span class="date-tag">24 Sep 2026</span>
+            </div>
+            <div class="card-label">SPOTLIGHT · REGIONAL LEVEL QUALIFIER</div>
+            <h3 class="spotlight-title">1st Prize, Dream2Reality Idea Competition</h3>
+            <p class="spotlight-desc">
+              CSR initiative supported by Atlas Copco Group, Trident Pneumatics Pvt Ltd and PSG-STEP, hosted at SXCCE by IIC. Won 1st Prize among 23 teams with a hygienic 3D-prototyped drain strainer cleaner and advanced to the Regional Level.
+            </p>
+            <div class="spotlight-cta">
+              <span>Read full story</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Spotlight 2 -->
+          <article class="card spotlight-card reveal modal-trigger" data-modal-id="spot-stem-champion" tabindex="0" role="button" aria-label="View details for IEEE STEM Champion 2026">
+            <div class="spotlight-top">
+              <div class="spotlight-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="date-tag">IEEE STEM Summit 2026</span>
+            </div>
+            <div class="card-label">SPOTLIGHT · IEEE TRYENGINEERING</div>
+            <h3 class="spotlight-title">IEEE STEM Champion 2026</h3>
+            <p class="spotlight-desc">
+              Selected as one of 26 volunteers worldwide out of 147 applications and one of 3 representatives from SXCCE for pre-university STEM outreach, including leading the IntelliTech 2026 FunZone for visiting school students.
+            </p>
+            <div class="spotlight-cta">
+              <span>Read full story</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <!-- F2. Animated Stat Counters Row -->
+        <div class="stats-grid reveal-stagger">
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+            </div>
+            <div class="stat-label">Dream2Reality 2026</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="26" data-suffix=" of 147">26 of 147</span>
+            </div>
+            <div class="stat-label">IEEE STEM Champions worldwide, 2026</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="4">4</span>
+            </div>
+            <div class="stat-label">IEEE Spectrum Talks organised</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-value">
+              <span class="stat-counter" data-target="7" data-suffix="+">7+</span>
+            </div>
+            <div class="stat-label">Hackathons and idea competitions</div>
+          </div>
+        </div>
+
+        <!-- F3. Filterable Achievements Timeline -->
+        <div class="achieve-timeline-header reveal">
+          <h3 class="sub-section-title">Milestones &amp; Recognition</h3>
+          <div class="filter-bar" role="group" aria-label="Filter achievements by category">
+            <button type="button" class="filter-chip active" data-achieve-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-achieve-filter="awards" aria-pressed="false">Awards</button>
+            <button type="button" class="filter-chip" data-achieve-filter="hackathons" aria-pressed="false">Hackathons</button>
+            <button type="button" class="filter-chip" data-achieve-filter="leadership" aria-pressed="false">Leadership</button>
+            <button type="button" class="filter-chip" data-achieve-filter="events" aria-pressed="false">Events</button>
+          </div>
+        </div>
+
+        <div class="achieve-list" id="achieve-timeline">
+          <!-- 2026 Leadership & Events -->
+          <article class="achieve-row card reveal" data-achieve-cat="leadership">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Leadership</span>
+              <span class="date-tag">Aug to Nov 2026</span>
+            </div>
+            <h4 class="achieve-row-title">Organised Spectrum Talk 1.3 to 1.6</h4>
+            <p class="achieve-row-desc">Coordinated four IEEE STB-62851 online technical webinars including international speakers from Singapore, the Netherlands, and Dr. Sara Aziz.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="awards">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Awards</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Best Professional recognition, Department of Information Technology</h4>
+            <p class="achieve-row-desc">Recognised by the Department of Information Technology for LinkedIn professionalism.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="awards">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Awards</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Certificate of Appreciation for participating in all IEEE events</h4>
+            <p class="achieve-row-desc">Awarded for consistent participation across IEEE Student Branch activities.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="awards">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Awards</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">1st Place, IEEE Photo Contest</h4>
+            <p class="achieve-row-desc">Secured 1st Place in the IEEE photography competition.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="leadership">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Leadership</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Elected Vice-Chairperson IEEE WIE SBA and Joint Treasurer BRIGITZ</h4>
+            <p class="achieve-row-desc">Elected to lead student chapter initiatives for IEEE WIE (SBA 62851) and manage treasury &amp; events for BRIGITZ Association of IT.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="leadership">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Leadership</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Student Coordinator, WWW Day web-design competition</h4>
+            <p class="achieve-row-desc">Coordinated the World Wide Web Day web-design competition for the Department of IT.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="leadership">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Leadership</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Peer Mentorship for First-Year Juniors</h4>
+            <p class="achieve-row-desc">Interacted with first-year juniors to share association involvement and opportunity experience.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Hackathon 360° 4.0 (International Level) — Open Challenge Round 2</h4>
+            <p class="achieve-row-desc">Cleared Preliminary Round and Round 1, and was selected for Open Challenge Round 2 with project BizAI.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">CapeXtreme, 24-Hour National Hackathon</h4>
+            <p class="achieve-row-desc">Selected as one of 30 teams out of about 370 (CapeXtreme Round 2: Student Opportunity Discovery Portal).</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">SIH 2026 Internal Hackathon — Shortlisted Team</h4>
+            <p class="achieve-row-desc">Shortlisted at the Smart India Hackathon 2026 internal round.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">BYTATHON 2026, 24-Hour Hackathon at NICHE University</h4>
+            <p class="achieve-row-desc">Built an agriculture and post-harvest loss solution during the 24-hour hackathon.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Campus Elevate Hackathon '26: SkillFox</h4>
+            <p class="achieve-row-desc">Built and deployed the SkillFox AI placement skill-gap platform on Vercel in 6 hours.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="events">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Events</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Technical Seminar: Neuromorphic Computing with Event Cameras, SXCCE</h4>
+            <p class="achieve-row-desc">Presented Part II technical seminar on event-camera badminton tracking and its healthcare extension.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="events">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Events</span>
+              <span class="date-tag">2026</span>
+            </div>
+            <h4 class="achieve-row-title">Certifications: Full-Stack Development &amp; IoT System Design</h4>
+            <p class="achieve-row-desc">Completed hands-on certifications covering FastAPI, React, and embedded IoT system design.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">14 Mar 2026</span>
+            </div>
+            <h4 class="achieve-row-title">Project Expo 2K26 — Emergency Shadow Network</h4>
+            <p class="achieve-row-desc">Presented Emergency Shadow Network (Hybrid Wi-Fi + LoRa mesh for disaster response); earlier received Consideration Award at the first expo.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="awards">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Awards</span>
+              <span class="date-tag">Mar 2026</span>
+            </div>
+            <h4 class="achieve-row-title">1st Prize, AI Video Editing Competition, Women's Day 2026 (IEEE WIE)</h4>
+            <p class="achieve-row-desc">Won 1st Prize in the IEEE WIE Women's Day AI video editing contest.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="awards">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Awards</span>
+              <span class="date-tag">Mar 2026</span>
+            </div>
+            <h4 class="achieve-row-title">2nd Prize, Blog Writing Competition, Women's Day 2026 (IEEE WIE)</h4>
+            <p class="achieve-row-desc">Won 2nd Prize for technical/creative blog writing at IEEE WIE Women's Day 2026.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="awards">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Awards</span>
+              <span class="date-tag">10 Jan 2026</span>
+            </div>
+            <h4 class="achieve-row-title">1st Place, Writathon 2026 (IEEE World Clean Energy Day)</h4>
+            <p class="achieve-row-desc">Secured 1st Place in the IEEE World Clean Energy Day Writathon.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="events">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Events</span>
+              <span class="date-tag">2025–2026</span>
+            </div>
+            <h4 class="achieve-row-title">Tamil Cultural Competitions</h4>
+            <p class="achieve-row-desc">Active participant across campus Tamil cultural competitions.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">12 Nov 2025</span>
+            </div>
+            <h4 class="achieve-row-title">Tata Crucible Campus Quiz 2025</h4>
+            <p class="achieve-row-desc">Cleared Prelims Level 1 with a score of 107.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="awards">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Awards</span>
+              <span class="date-tag">Oct 2025</span>
+            </div>
+            <h4 class="achieve-row-title">2nd Prize, Poster Presentation, IEEE Day 2025</h4>
+            <p class="achieve-row-desc">Awarded 2nd Prize for "Plate Date: Tech That Feeds, Not Wastes".</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">2025</span>
+            </div>
+            <h4 class="achieve-row-title">SIH 2025 Internal Hackathon</h4>
+            <p class="achieve-row-desc">Selected among 50 teams at the Smart India Hackathon 2025 internal selection.</p>
+          </article>
+
+          <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+            <div class="achieve-row-top">
+              <span class="achieve-cat-badge">Hackathons</span>
+              <span class="date-tag">2025</span>
+            </div>
+            <h4 class="achieve-row-title">IEEE MOVE-A-THON 2025</h4>
+            <p class="achieve-row-desc">Submitted the Emergency Shadow Network disaster-resilient communication idea.</p>
+          </article>
+        </div>
+
+        <!-- Learning Small Card -->
+        <div class="card learning-card reveal">
+          <div class="card-label">CONTINUOUS LEARNING</div>
+          <h3 class="card-title">Learning</h3>
+          <ul class="bullet-list">
+            <li>
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span><strong>Python Basic and Intermediate</strong> — SkillMyTribe, Karka AI and Tech Academy</span>
+            </li>
+            <li>
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span><strong>API Working and Postman webinar</strong> — NoviTech R&amp;D</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education and Activities Section -->
+    <section class="section education-section" id="education">
+      <div class="deco-circle deco-edu" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Education and Activities</h2>
+          <div class="gold-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="two-col-grid reveal-stagger">
+          <!-- Left Card: Education & Leadership -->
+          <div class="card reveal">
+            <div class="card-label">3RD YEAR · NAGERCOIL, TAMIL NADU</div>
+            <h3 class="card-title">B.Tech Information Technology</h3>
+            <p class="institution-name">St. Xavier's Catholic College of Engineering (SXCCE)</p>
+            <ul class="bullet-list">
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Vice-Chairperson, IEEE WIE (SBA 62851), SXCCE</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Joint Treasurer, BRIGITZ Association of IT</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Active member, IEEE STB 62851</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Card: Languages -->
+          <div class="card reveal">
+            <h3 class="card-title">Languages</h3>
+            <div class="chips-group">
+              <span class="chip">Tamil</span>
+              <span class="chip">English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section (Nav label: Images) -->
+    <section class="section gallery-section" id="gallery">
+      <div class="deco-circle deco-gallery" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Gallery</h2>
+          <div class="gold-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery-grid reveal-stagger">
+          <!-- Tile 1 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">Harvest Zero Demo</span>
+            </div>
+          </div>
+
+          <!-- Tile 2 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">IEEE WIE Meet</span>
+            </div>
+          </div>
+
+          <!-- Tile 3 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">BRIGITZ IT Association</span>
+            </div>
+          </div>
+
+          <!-- Tile 4 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">BizAI Hackathon</span>
+            </div>
+          </div>
+
+          <!-- Tile 5 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">CapeXtreme Round 2</span>
+            </div>
+          </div>
+
+          <!-- Tile 6 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">IoT Assistant Contest</span>
+            </div>
+          </div>
+
+          <!-- Tile 7 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">Neuromorphic Seminar</span>
+            </div>
+          </div>
+
+          <!-- Tile 8 -->
+          <div class="gallery-tile empty reveal">
+            <div class="tile-placeholder">
+              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="tile-text">Add event photo</span>
+              <span class="tile-subtext">Cultural Competition</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="deco-circle deco-contact-1" aria-hidden="true"></div>
+      <div class="deco-circle deco-contact-2" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Contact</h2>
+          <div class="gold-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="two-col-grid reveal-stagger">
+          <!-- Left Column: Form -->
+          <div class="card contact-form-card reveal">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your name</label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your email</label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="Your email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Subject" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" name="message" class="form-input form-textarea" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-copy" id="send-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span>Send Message</span>
+              </button>
+
+              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Right Column: Reach me directly -->
+          <div class="card contact-direct-card reveal">
+            <h3 class="card-title">Reach me directly</h3>
+            <p class="direct-desc">
+              I am open to internships in software development, full-stack and AI projects, and content or digital marketing roles.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="detail-label">Email:</span>
+                <span class="detail-val">shernika06@gmail.com</span>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">Phone:</span>
+                <span class="detail-val">+91 XXXXX XXXXX</span>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">LinkedIn:</span>
+                <a href="https://www.linkedin.com/in/shernikass06" target="_blank" rel="noopener noreferrer" class="detail-val detail-link">linkedin.com/in/shernikass06</a>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">GitHub:</span>
+                <a href="https://github.com/shernika06-ux" target="_blank" rel="noopener noreferrer" class="detail-val detail-link">github.com/shernika06-ux</a>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">Location:</span>
+                <span class="detail-val">Nagercoil, Tamil Nadu</span>
+              </div>
+            </div>
+
+            <p class="direct-disclaimer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Messages submitted through this form are sent to shernika06@gmail.com (or open your email app if viewed offline).</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Centered Detail Modal Pop-up -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-meta" id="modal-meta"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-subtitle" id="modal-subtitle"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-chips" id="modal-chips"></div>
+      <p class="modal-closing" id="modal-closing"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-text">
+        &copy; 2026 Shernika S S &middot; St. Xavier's Catholic College of Engineering
+      </p>
+      <a href="#hero" class="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
