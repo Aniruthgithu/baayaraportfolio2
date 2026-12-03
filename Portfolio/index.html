@@ -47,6 +47,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Background Music -->
+  <audio id="bg-music" src="audio/bgm.m4a" loop preload="auto"></audio>
+
   <!-- Site-wide Animated Bubble Background -->
   <div id="bubble-bg" class="bubble-bg" aria-hidden="true"></div>
 
@@ -78,27 +81,45 @@
         <a href="#contact" class="nav-item">Contact</a>
       </nav>
 
-      <div class="theme-switch-wrapper" role="group" aria-label="Theme selector">
-        <button type="button" class="theme-btn" id="theme-light-btn" aria-pressed="false" title="Switch to Light Theme">
-          <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <span>Light</span>
-        </button>
-        <button type="button" class="theme-btn" id="theme-dark-btn" aria-pressed="false" title="Switch to Dark Theme">
-          <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <span>Dark</span>
-        </button>
+      <div class="header-controls">
+        <div class="audio-switch-wrapper" role="group" aria-label="Background music controls">
+          <span class="audio-label-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <button type="button" class="theme-btn audio-btn" id="audio-on-btn" aria-pressed="false" title="Turn Background Music On">
+            <span>On</span>
+          </button>
+          <button type="button" class="theme-btn audio-btn" id="audio-off-btn" aria-pressed="true" title="Turn Background Music Off">
+            <span>Off</span>
+          </button>
+        </div>
+
+        <div class="theme-switch-wrapper" role="group" aria-label="Theme selector">
+          <button type="button" class="theme-btn" id="theme-light-btn" aria-pressed="false" title="Switch to Light Theme">
+            <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-btn" id="theme-dark-btn" aria-pressed="false" title="Switch to Dark Theme">
+            <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -201,30 +222,32 @@
           </div>
         </div>
 
-        <div class="stats-grid reveal-stagger">
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+        <div class="stats-marquee" aria-label="Key achievements summary">
+          <div class="stats-grid reveal-stagger">
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+              </div>
+              <div class="stat-label">Dream2Reality 2026</div>
             </div>
-            <div class="stat-label">Dream2Reality 2026</div>
-          </div>
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="26" data-suffix=" of 147">26 of 147</span>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="26" data-suffix=" of 147">26 of 147</span>
+              </div>
+              <div class="stat-label">IEEE STEM Champions worldwide, 2026</div>
             </div>
-            <div class="stat-label">IEEE STEM Champions worldwide, 2026</div>
-          </div>
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="4">4</span>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="4">4</span>
+              </div>
+              <div class="stat-label">IEEE Spectrum Talks organised</div>
             </div>
-            <div class="stat-label">IEEE Spectrum Talks organised</div>
-          </div>
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="7" data-suffix="+">7+</span>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="7" data-suffix="+">7+</span>
+              </div>
+              <div class="stat-label">Hackathons and idea competitions</div>
             </div>
-            <div class="stat-label">Hackathons and idea competitions</div>
           </div>
         </div>
       </div>
@@ -879,30 +902,32 @@
         </div>
 
         <!-- F2. Animated Stat Counters Row -->
-        <div class="stats-grid reveal-stagger">
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+        <div class="stats-marquee" aria-label="Key achievements summary">
+          <div class="stats-grid reveal-stagger">
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+              </div>
+              <div class="stat-label">Dream2Reality 2026</div>
             </div>
-            <div class="stat-label">Dream2Reality 2026</div>
-          </div>
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="26" data-suffix=" of 147">26 of 147</span>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="26" data-suffix=" of 147">26 of 147</span>
+              </div>
+              <div class="stat-label">IEEE STEM Champions worldwide, 2026</div>
             </div>
-            <div class="stat-label">IEEE STEM Champions worldwide, 2026</div>
-          </div>
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="4">4</span>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="4">4</span>
+              </div>
+              <div class="stat-label">IEEE Spectrum Talks organised</div>
             </div>
-            <div class="stat-label">IEEE Spectrum Talks organised</div>
-          </div>
-          <div class="stat-card card reveal">
-            <div class="stat-value">
-              <span class="stat-counter" data-target="7" data-suffix="+">7+</span>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="7" data-suffix="+">7+</span>
+              </div>
+              <div class="stat-label">Hackathons and idea competitions</div>
             </div>
-            <div class="stat-label">Hackathons and idea competitions</div>
           </div>
         </div>
 
@@ -918,7 +943,8 @@
           </div>
         </div>
 
-        <div class="achieve-list" id="achieve-timeline">
+        <div class="milestones-marquee-wrapper" id="milestones-marquee" aria-label="Milestones and Recognition marquee">
+          <div class="achieve-list" id="achieve-timeline">
           <!-- 2026 Leadership & Events -->
           <article class="achieve-row card reveal" data-achieve-cat="leadership">
             <div class="achieve-row-top">
@@ -1126,6 +1152,7 @@
             <h4 class="achieve-row-title">IEEE MOVE-A-THON 2025</h4>
             <p class="achieve-row-desc">Submitted the Emergency Shadow Network disaster-resilient communication idea.</p>
           </article>
+          </div>
         </div>
 
         <!-- Learning Small Card -->
@@ -1159,9 +1186,9 @@
         <div class="two-col-grid reveal-stagger">
           <!-- Left Card: Education & Leadership -->
           <div class="card reveal">
-            <div class="card-label">3RD YEAR · NAGERCOIL, TAMIL NADU</div>
+            <div class="card-label">3RD YEAR · NAGERCOIL, TAMIL NADU · CGPA: 8.9</div>
             <h3 class="card-title">B.Tech Information Technology</h3>
-            <p class="institution-name">St. Xavier's Catholic College of Engineering (SXCCE)</p>
+            <p class="institution-name">St. Xavier's Catholic College of Engineering (SXCCE) — CGPA: 8.9</p>
             <ul class="bullet-list">
               <li>
                 <span class="bullet-dot" aria-hidden="true"></span>
@@ -1201,109 +1228,95 @@
         </div>
 
         <div class="gallery-grid reveal-stagger">
-          <!-- Tile 1 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">Harvest Zero Demo</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-01.jpg" data-lightbox-title="IEEE Student Branch Recognition" data-lightbox-caption="Receiving award recognition at the IEEE Student Branch Valedictory (24 Apr 2026)" aria-label="View photo: IEEE Student Branch Recognition">
+            <img src="gallery/gallery-01.jpg" alt="Shernika S S receiving recognition at the IEEE Student Branch ceremony on 24 April 2026" loading="lazy">
+            <figcaption class="gallery-caption">IEEE Student Branch · Apr 2026</figcaption>
+          </figure>
 
-          <!-- Tile 2 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">IEEE WIE Meet</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-02.jpg" data-lightbox-title="Onam 2026 — 1st Prize" data-lightbox-caption="Certificate of Appreciation & 1st Prize Trophy at SXCCE Onam Celebrations (25 Aug 2026)" aria-label="View photo: Onam 2026 1st Prize Trophy and Certificate">
+            <img src="gallery/gallery-02.jpg" alt="Certificate of Appreciation and 1st Prize trophy won by S S Shernika at Onam 2026" loading="lazy">
+            <figcaption class="gallery-caption">Onam 2026 · 1st Prize</figcaption>
+          </figure>
 
-          <!-- Tile 3 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">BRIGITZ IT Association</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-03.jpg" data-lightbox-title="Project Expo Team Presentation" data-lightbox-caption="Presenting project dashboards and architecture at the SXCCE Project Expo" aria-label="View photo: Project Expo Team Presentation">
+            <img src="gallery/gallery-03.jpg" alt="Shernika S S and project team presenting dashboards on laptops at Project Expo" loading="lazy">
+            <figcaption class="gallery-caption">Project Expo Team</figcaption>
+          </figure>
 
-          <!-- Tile 4 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">BizAI Hackathon</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-04.jpg" data-lightbox-title="Team &amp; Mentor Session" data-lightbox-caption="Team group photo after mentoring and innovation review" aria-label="View photo: Team and Mentor Session">
+            <img src="gallery/gallery-04.jpg" alt="Shernika S S with teammates and mentor" loading="lazy">
+            <figcaption class="gallery-caption">Team &amp; Mentor</figcaption>
+          </figure>
 
-          <!-- Tile 5 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">CapeXtreme Round 2</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-05.jpg" data-lightbox-title="BRIGITZ Association of IT" data-lightbox-caption="BRIGITZ Department of Information Technology office bearers with faculty and guests" aria-label="View photo: BRIGITZ Association of IT">
+            <img src="gallery/gallery-05.jpg" alt="BRIGITZ Association of IT team and faculty on stage at St. Xavier's Catholic College of Engineering" loading="lazy">
+            <figcaption class="gallery-caption">BRIGITZ · Dept. of IT</figcaption>
+          </figure>
 
-          <!-- Tile 6 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">IoT Assistant Contest</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-06.jpg" data-lightbox-title="IntelliTech FunZone — Logo Finder" data-lightbox-caption="Guiding visiting school students through the Logo Finder activity (22 Jan 2026)" aria-label="View photo: IntelliTech FunZone Logo Finder">
+            <img src="gallery/gallery-06.jpg" alt="Shernika S S guiding school students at the Logo Finder activity desk on 22 Jan 2026" loading="lazy">
+            <figcaption class="gallery-caption">FunZone · Jan 2026</figcaption>
+          </figure>
 
-          <!-- Tile 7 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">Neuromorphic Seminar</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-07.jpg" data-lightbox-title="IEEE Teachers' Day 2026" data-lightbox-caption="Speaking and delivering the Vote of Thanks at IEEE Teachers' Day 2026 (8 Sep 2026)" aria-label="View photo: IEEE Teachers' Day 2026">
+            <img src="gallery/gallery-07.jpg" alt="Shernika S S speaking at IEEE Teachers' Day celebration on 8 September 2026" loading="lazy">
+            <figcaption class="gallery-caption">IEEE Teachers' Day · Sep 2026</figcaption>
+          </figure>
 
-          <!-- Tile 8 -->
-          <div class="gallery-tile empty reveal">
-            <div class="tile-placeholder">
-              <svg class="tile-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span class="tile-text">Add event photo</span>
-              <span class="tile-subtext">Cultural Competition</span>
-            </div>
-          </div>
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-08.jpg" data-lightbox-title="Engineers' Day 2026 Coordination" data-lightbox-caption="Coordinating Engineering Failure Analysis Challenge &amp; Fact or Myth? (12 Sep 2026)" aria-label="View photo: Engineers' Day 2026 Coordination">
+            <img src="gallery/gallery-08.jpg" alt="Shernika S S coordinating student teams during Engineers' Day 2026 on 12 September 2026" loading="lazy">
+            <figcaption class="gallery-caption">Engineers' Day · Sep 2026</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-09.jpg" data-lightbox-title="Eco Club Botanical Audit" data-lightbox-caption="Leading the campus Eco Club botanical tree species survey at SXCCE" aria-label="View photo: Eco Club Botanical Audit">
+            <img src="gallery/gallery-09.jpg" alt="Shernika S S conducting the Eco Club botanical audit on campus" loading="lazy">
+            <figcaption class="gallery-caption">Eco Club Botanical Audit</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-10.jpg" data-lightbox-title="IEEE Welcome Back 2026" data-lightbox-caption="Hosting IEEE Welcome Back 2026 with custom quiz web app (8 Aug 2026)" aria-label="View photo: IEEE Welcome Back 2026">
+            <img src="gallery/gallery-10.jpg" alt="Shernika S S hosting IEEE Welcome Back 2026 on 8 August 2026" loading="lazy">
+            <figcaption class="gallery-caption">IEEE Welcome Back · Aug 2026</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-11.jpg" data-lightbox-title="TECHBETA 2026 2.0" data-lightbox-caption="Receiving certificate at TECHBETA 2026 2.0, Department of IT, SXCCE" aria-label="View photo: TECHBETA 2026 2.0">
+            <img src="gallery/gallery-11.jpg" alt="Shernika S S receiving a certificate on stage at TECHBETA 2026 2.0" loading="lazy">
+            <figcaption class="gallery-caption">TECHBETA 2026 2.0</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-12.jpg" data-lightbox-title="Honoring Class Toppers" data-lightbox-caption="Recognised among Class Toppers at St. Xavier's Catholic College of Engineering" aria-label="View photo: Honoring Class Toppers">
+            <img src="gallery/gallery-12.jpg" alt="Shernika S S honoured among class toppers at SXCCE" loading="lazy">
+            <figcaption class="gallery-caption">Class Toppers Honour</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-13.jpg" data-lightbox-title="Inauguration of Professional Cells" data-lightbox-caption="Inauguration of Professional Cells 2026–2027 at SXCCE (8 Aug 2026)" aria-label="View photo: Inauguration of Professional Cells">
+            <img src="gallery/gallery-13.jpg" alt="Professional Cells 2026-2027 inauguration ceremony at SXCCE on 8 August 2026" loading="lazy">
+            <figcaption class="gallery-caption">Professional Cells · Aug 2026</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-14.jpg" data-lightbox-title="Smart Home IoT Prototype" data-lightbox-caption="Building and wiring the Smart Home Automation IoT hardware prototype" aria-label="View photo: Smart Home IoT Prototype">
+            <img src="gallery/gallery-14.jpg" alt="Shernika S S and teammates wiring the Smart Home Automation IoT model" loading="lazy">
+            <figcaption class="gallery-caption">IoT Hardware Prototype</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-15.jpg" data-lightbox-title="BRIGITZ 3rd Installation Ceremony" data-lightbox-caption="Addressing the Department of IT at the BRIGITZ 3rd Installation Ceremony" aria-label="View photo: BRIGITZ 3rd Installation Ceremony">
+            <img src="gallery/gallery-15.jpg" alt="Shernika S S speaking at the podium during the BRIGITZ 3rd Installation Ceremony" loading="lazy">
+            <figcaption class="gallery-caption">BRIGITZ Installation</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-16.jpg" data-lightbox-title="Hackathon Team Sprint" data-lightbox-caption="Collaborating with teammates on laptops during a live hackathon build session" aria-label="View photo: Hackathon Team Sprint">
+            <img src="gallery/gallery-16.jpg" alt="Shernika S S collaborating with her hackathon team around laptops" loading="lazy">
+            <figcaption class="gallery-caption">Hackathon Team Sprint</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-17.jpg" data-lightbox-title="Dream2Reality Pitch &amp; Review" data-lightbox-caption="Pitching our project prototype with teammates during the Dream2Reality review at SXCCE (24 Sep 2026)" aria-label="View photo: Dream2Reality Pitch and Review">
+            <img src="gallery/gallery-17.jpg" alt="Shernika S S and teammates pitching their prototype at St. Xavier's Catholic College of Engineering on 24 Sep 2026" loading="lazy">
+            <figcaption class="gallery-caption">Dream2Reality Pitch · Sep 2026</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-18.jpg" data-lightbox-title="Dream2Reality 2026 — 1st Prize" data-lightbox-caption="Winning 1st Prize at the Dream2Reality Idea Competition at SXCCE (24 Sep 2026)" aria-label="View photo: Dream2Reality 2026 1st Prize">
+            <img src="gallery/gallery-18.jpg" alt="Team receiving 1st Prize on stage at the Dream2Reality Idea Competition on 24 September 2026" loading="lazy">
+            <figcaption class="gallery-caption">Dream2Reality 1st Prize · Sep 2026</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1322,7 +1335,9 @@
         <div class="two-col-grid reveal-stagger">
           <!-- Left Column: Form -->
           <div class="card contact-form-card reveal">
-            <form id="contact-form" class="contact-form" novalidate>
+            <form id="contact-form" class="contact-form" action="https://formsubmit.co/shernika06@gmail.com" method="POST" novalidate>
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
               <div class="form-group">
                 <label for="contact-name" class="form-label">Your name</label>
                 <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your name" required>
@@ -1369,7 +1384,7 @@
               </div>
               <div class="contact-item">
                 <span class="detail-label">Phone:</span>
-                <span class="detail-val">+91 XXXXX XXXXX</span>
+                <span class="detail-val">+91 63851 17557</span>
               </div>
               <div class="contact-item">
                 <span class="detail-label">LinkedIn:</span>
@@ -1411,6 +1426,9 @@
       <div class="modal-meta" id="modal-meta"></div>
       <h3 class="modal-title" id="modal-title"></h3>
       <p class="modal-subtitle" id="modal-subtitle"></p>
+      <div class="modal-image-wrap" id="modal-image-wrap" hidden>
+        <img id="modal-image" src="" alt="">
+      </div>
       <div class="modal-body" id="modal-body"></div>
       <div class="modal-chips" id="modal-chips"></div>
       <p class="modal-closing" id="modal-closing"></p>

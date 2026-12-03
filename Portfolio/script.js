@@ -13,7 +13,9 @@
 function bootstrapPortfolio() {
   initIntroSplash();
   initThemeSwitcher();
+  initAmbientAudio();
   initBubbleBackground();
+  initStatsMarquee();
   initScrollReveal();
   initStatCounters();
   initProjectFilters();
@@ -50,7 +52,7 @@ function initIntroSplash() {
   let alreadyShown = false;
   try {
     alreadyShown = sessionStorage.getItem(splashKey) === 'true';
-  } catch (e) {}
+  } catch (e) { }
 
   if (alreadyShown || !root.classList.contains('splash-active')) {
     splash.remove();
@@ -61,7 +63,7 @@ function initIntroSplash() {
 
   try {
     sessionStorage.setItem(splashKey, 'true');
-  } catch (e) {}
+  } catch (e) { }
 
   const fullText = 'Welcome to the portfolio of Shernika S S';
   const prefersReducedMotion =
@@ -157,14 +159,14 @@ function initThemeSwitcher() {
     if (save) {
       try {
         localStorage.setItem(storageKey, theme);
-      } catch (e) {}
+      } catch (e) { }
     }
   }
 
   let savedTheme = null;
   try {
     savedTheme = localStorage.getItem(storageKey);
-  } catch (e) {}
+  } catch (e) { }
 
   if (savedTheme === 'dark' || savedTheme === 'light') {
     applyTheme(savedTheme, false);
@@ -181,12 +183,150 @@ function initThemeSwitcher() {
     let currentSaved = null;
     try {
       currentSaved = localStorage.getItem(storageKey);
-    } catch (err) {}
+    } catch (err) { }
 
     if (!currentSaved) {
       const newSysTheme = e.matches ? 'dark' : 'light';
       syncRootTheme(newSysTheme);
       updateButtons(newSysTheme);
+    }
+  });
+}
+
+/* ==========================================================================
+   1B. Background Music (80% Volume + On/Off Controls)
+   ========================================================================== */
+function initAmbientAudio() {
+  const onBtn = document.getElementById('audio-on-btn');
+  const offBtn = document.getElementById('audio-off-btn');
+  const audioEl = document.getElementById('bg-music');
+  if (!onBtn || !offBtn || !audioEl) return;
+
+  const storageKey = 'shernika-audio-pref';
+  const targetVolume = 0.8; // 80% audible volume
+  let isEnabled = false;
+  let fadeTimer = null;
+
+  audioEl.volume = targetVolume;
+
+  function updateUI(on) {
+    onBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    offBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+  }
+
+  function clearFade() {
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+  }
+
+  function fadeVolumeTo(target, durationMs, onDone) {
+    clearFade();
+    const startVol = audioEl.volume;
+    const steps = 16;
+    const stepMs = Math.max(15, Math.floor(durationMs / steps));
+    let step = 0;
+
+    fadeTimer = setInterval(() => {
+      step += 1;
+      const ratio = Math.min(step / steps, 1);
+      audioEl.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * ratio));
+      if (ratio >= 1) {
+        clearFade();
+        if (onDone) onDone();
+      }
+    }, stepMs);
+  }
+
+  async function enableAudio(savePref = true) {
+    isEnabled = true;
+    updateUI(true);
+    if (savePref) {
+      try {
+        localStorage.setItem(storageKey, 'on');
+      } catch (e) { }
+    }
+
+    try {
+      audioEl.volume = targetVolume;
+      await audioEl.play();
+    } catch (e) {
+      // Browser blocked autoplay until user gesture
+    }
+  }
+
+  function disableAudio(savePref = true) {
+    isEnabled = false;
+    updateUI(false);
+    if (savePref) {
+      try {
+        localStorage.setItem(storageKey, 'off');
+      } catch (e) { }
+    }
+
+    if (!audioEl.paused) {
+      fadeVolumeTo(0, 350, () => {
+        if (!isEnabled) {
+          audioEl.pause();
+          audioEl.volume = targetVolume;
+        }
+      });
+    }
+  }
+
+  let removeGestureListeners = () => { };
+
+  onBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    removeGestureListeners();
+    enableAudio(true);
+  });
+
+  offBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    removeGestureListeners();
+    disableAudio(true);
+  });
+
+  let savedPref = null;
+  try {
+    savedPref = localStorage.getItem(storageKey);
+  } catch (e) { }
+
+  if (savedPref === 'off') {
+    updateUI(false);
+  } else {
+    isEnabled = true;
+    updateUI(true);
+
+    const startOnFirstGesture = (e) => {
+      if (e.target && e.target.closest && e.target.closest('#audio-off-btn')) {
+        removeGestureListeners();
+        return;
+      }
+      if (isEnabled) {
+        enableAudio(false);
+      }
+      removeGestureListeners();
+    };
+
+    const events = ['pointerdown', 'keydown', 'touchstart'];
+    removeGestureListeners = () => {
+      events.forEach((ev) => document.removeEventListener(ev, startOnFirstGesture));
+    };
+    events.forEach((ev) => document.addEventListener(ev, startOnFirstGesture, { passive: true }));
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!isEnabled) return;
+    if (document.hidden) {
+      if (!audioEl.paused) {
+        audioEl.pause();
+      }
+    } else {
+      audioEl.volume = targetVolume;
+      audioEl.play().catch(() => {});
     }
   });
 }
@@ -199,22 +339,22 @@ function initBubbleBackground() {
   if (!container) return;
 
   const specs = [
-    { x: 6,  y: 12, size: 220, dur: 28, delay: -4,  sway: 26,  drift: -90,  blur: 10, color: 'var(--bubble-gold)', depth: 14 },
-    { x: 82, y: 8,  size: 160, dur: 22, delay: -9,  sway: -22, drift: -75,  blur: 8,  color: 'var(--bubble-navy)', depth: 10 },
-    { x: 24, y: 38, size: 90,  dur: 18, delay: -2,  sway: 18,  drift: -65,  blur: 5,  color: 'var(--bubble-gold)', depth: 18 },
-    { x: 66, y: 28, size: 250, dur: 36, delay: -14, sway: -30, drift: -110, blur: 12, color: 'var(--bubble-navy)', depth: 8  },
-    { x: 10, y: 68, size: 140, dur: 24, delay: -7,  sway: 24,  drift: -85,  blur: 7,  color: 'var(--bubble-navy)', depth: 12 },
-    { x: 88, y: 58, size: 190, dur: 32, delay: -11, sway: -20, drift: -95,  blur: 9,  color: 'var(--bubble-gold)', depth: 15 },
-    { x: 46, y: 18, size: 64,  dur: 16, delay: -5,  sway: 16,  drift: -55,  blur: 4,  color: 'var(--bubble-gold)', depth: 20 },
-    { x: 52, y: 76, size: 240, dur: 38, delay: -18, sway: 28,  drift: -105, blur: 12, color: 'var(--bubble-gold)', depth: 9  },
-    { x: 34, y: 62, size: 110, dur: 20, delay: -6,  sway: -18, drift: -70,  blur: 6,  color: 'var(--bubble-navy)', depth: 16 },
-    { x: 74, y: 82, size: 80,  dur: 15, delay: -3,  sway: 15,  drift: -60,  blur: 4,  color: 'var(--bubble-gold)', depth: 19 },
-    { x: 18, y: 88, size: 200, dur: 34, delay: -12, sway: -24, drift: -90,  blur: 10, color: 'var(--bubble-gold)', depth: 11 },
-    { x: 92, y: 34, size: 55,  dur: 14, delay: -8,  sway: 14,  drift: -50,  blur: 3,  color: 'var(--bubble-navy)', depth: 22 },
-    { x: 4,  y: 44, size: 70,  dur: 19, delay: -10, sway: -16, drift: -60,  blur: 4,  color: 'var(--bubble-gold)', depth: 17 },
-    { x: 58, y: 48, size: 130, dur: 26, delay: -15, sway: 20,  drift: -80,  blur: 7,  color: 'var(--bubble-navy)', depth: 13 },
-    { x: 39, y: 92, size: 150, dur: 30, delay: -16, sway: -22, drift: -85,  blur: 8,  color: 'var(--bubble-navy)', depth: 12 },
-    { x: 72, y: 14, size: 46,  dur: 17, delay: -1,  sway: 12,  drift: -48,  blur: 3,  color: 'var(--bubble-gold)', depth: 21 }
+    { x: 6, size: 180, dur: 24, delay: -3, sway: 24, blur: 5, color: 'var(--bubble-gold)', depth: 14 },
+    { x: 76, size: 150, dur: 20, delay: -11, sway: -20, blur: 4, color: 'var(--bubble-navy)', depth: 10 },
+    { x: 22, size: 88, dur: 17, delay: -6, sway: 18, blur: 3, color: 'var(--bubble-gold)', depth: 18 },
+    { x: 62, size: 210, dur: 28, delay: -17, sway: -26, blur: 6, color: 'var(--bubble-navy)', depth: 8 },
+    { x: 10, size: 130, dur: 22, delay: -14, sway: 22, blur: 4, color: 'var(--bubble-navy)', depth: 12 },
+    { x: 80, size: 165, dur: 25, delay: -8, sway: -18, blur: 5, color: 'var(--bubble-gold)', depth: 15 },
+    { x: 44, size: 68, dur: 15, delay: -4, sway: 16, blur: 2, color: 'var(--bubble-gold)', depth: 20 },
+    { x: 48, size: 195, dur: 29, delay: -21, sway: 24, blur: 6, color: 'var(--bubble-gold)', depth: 9 },
+    { x: 32, size: 108, dur: 19, delay: -12, sway: -18, blur: 3, color: 'var(--bubble-navy)', depth: 16 },
+    { x: 70, size: 82, dur: 16, delay: -2, sway: 15, blur: 3, color: 'var(--bubble-gold)', depth: 19 },
+    { x: 16, size: 175, dur: 27, delay: -19, sway: -22, blur: 5, color: 'var(--bubble-gold)', depth: 11 },
+    { x: 84, size: 58, dur: 14, delay: -9, sway: 14, blur: 2, color: 'var(--bubble-navy)', depth: 22 },
+    { x: 5, size: 74, dur: 18, delay: -7, sway: -15, blur: 3, color: 'var(--bubble-gold)', depth: 17 },
+    { x: 56, size: 126, dur: 23, delay: -15, sway: 19, blur: 4, color: 'var(--bubble-navy)', depth: 13 },
+    { x: 38, size: 142, dur: 26, delay: -23, sway: -21, blur: 4, color: 'var(--bubble-navy)', depth: 12 },
+    { x: 68, size: 50, dur: 15, delay: -1, sway: 12, blur: 2, color: 'var(--bubble-gold)', depth: 21 }
   ];
 
   const wrappers = [];
@@ -224,7 +364,6 @@ function initBubbleBackground() {
     const wrap = document.createElement('div');
     wrap.className = 'bubble-parallax';
     wrap.style.setProperty('--bx', `${b.x}%`);
-    wrap.style.setProperty('--by', `${b.y}%`);
     wrap.style.setProperty('--bsize', `${b.size}px`);
     wrap.dataset.depth = String(b.depth);
 
@@ -233,7 +372,6 @@ function initBubbleBackground() {
     bubble.style.setProperty('--bdur', `${b.dur}s`);
     bubble.style.setProperty('--bdelay', `${b.delay}s`);
     bubble.style.setProperty('--bsway', `${b.sway}px`);
-    bubble.style.setProperty('--bdrift', `${b.drift}px`);
     bubble.style.setProperty('--bblur', `${b.blur}px`);
     bubble.style.setProperty('--bcolor', b.color);
 
@@ -268,6 +406,47 @@ function initBubbleBackground() {
       });
     }
   }, { passive: true });
+}
+
+/* ==========================================================================
+   2B. Stats Marquee (Right-to-Left, Pause on Hover/Touch)
+   ========================================================================== */
+function initStatsMarquee() {
+  const marquees = document.querySelectorAll('.stats-marquee');
+  if (!marquees.length) return;
+
+  marquees.forEach((wrapper) => {
+    const grid = wrapper.querySelector('.stats-grid');
+    if (!grid) return;
+
+    const originals = Array.from(grid.children);
+    originals.forEach((card, idx) => {
+      const counter = card.querySelector('.stat-counter');
+      if (counter) {
+        counter.dataset.statIndex = String(idx);
+      }
+    });
+
+    originals.forEach((card, idx) => {
+      const clone = card.cloneNode(true);
+      clone.dataset.clone = 'true';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.classList.add('is-visible');
+      const cloneCounter = clone.querySelector('.stat-counter');
+      if (cloneCounter) {
+        cloneCounter.dataset.statIndex = String(idx);
+        cloneCounter.dataset.isCloneCounter = 'true';
+      }
+      grid.appendChild(clone);
+    });
+
+    grid.classList.add('is-marquee');
+
+    wrapper.addEventListener('pointerdown', () => wrapper.classList.add('is-paused'));
+    wrapper.addEventListener('pointerup', () => wrapper.classList.remove('is-paused'));
+    wrapper.addEventListener('pointercancel', () => wrapper.classList.remove('is-paused'));
+    wrapper.addEventListener('pointerleave', () => wrapper.classList.remove('is-paused'));
+  });
 }
 
 /* ==========================================================================
@@ -321,16 +500,30 @@ function initScrollReveal() {
    4. Animated Stat Counters
    ========================================================================== */
 function initStatCounters() {
-  const counters = document.querySelectorAll('.stat-counter');
+  const counters = document.querySelectorAll('.stat-counter:not([data-is-clone-counter="true"])');
   if (!counters.length) return;
 
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function syncCounterText(el, text) {
+    el.textContent = text;
+    const marquee = el.closest('.stats-marquee');
+    const idx = el.dataset.statIndex;
+    if (marquee && idx !== undefined) {
+      const clones = marquee.querySelectorAll(
+        `.stat-counter[data-is-clone-counter="true"][data-stat-index="${idx}"]`
+      );
+      clones.forEach((c) => {
+        c.textContent = text;
+      });
+    }
+  }
 
   function setFinalValue(el) {
     const target = el.dataset.target || '0';
     const prefix = el.dataset.prefix || '';
     const suffix = el.dataset.suffix || '';
-    el.textContent = `${prefix}${target}${suffix}`;
+    syncCounterText(el, `${prefix}${target}${suffix}`);
   }
 
   function animateCounter(el) {
@@ -353,7 +546,7 @@ function initStatCounters() {
       const progress = Math.min((ts - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * targetNum);
-      el.textContent = `${prefix}${current}${suffix}`;
+      syncCounterText(el, `${prefix}${current}${suffix}`);
       if (progress < 1) {
         requestAnimationFrame(tick);
       } else {
@@ -361,7 +554,7 @@ function initStatCounters() {
       }
     }
 
-    el.textContent = `${prefix}0${suffix}`;
+    syncCounterText(el, `${prefix}0${suffix}`);
     requestAnimationFrame(tick);
   }
 
@@ -418,8 +611,68 @@ function initProjectFilters() {
 
 function initAchievementFilters() {
   const buttons = document.querySelectorAll('[data-achieve-filter]');
-  const rows = document.querySelectorAll('#achieve-timeline .achieve-row');
-  if (!buttons.length || !rows.length) return;
+  const sourceList = document.getElementById('achieve-timeline');
+  const marqueeWrapper = document.getElementById('milestones-marquee');
+  if (!sourceList || !marqueeWrapper) return;
+
+  const sourceRows = Array.from(sourceList.querySelectorAll('.achieve-row'));
+  if (!sourceRows.length) return;
+
+  sourceList.classList.add('is-source-hidden');
+
+  function createTrack(items, direction) {
+    const track = document.createElement('div');
+    track.className = `milestones-track milestones-track--${direction}`;
+    const dur = Math.max(items.length * 6, 18);
+    track.style.setProperty('--marquee-dur', `${dur}s`);
+
+    items.forEach((item) => {
+      const node = item.cloneNode(true);
+      node.classList.add('is-visible');
+      track.appendChild(node);
+    });
+
+    items.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.dataset.clone = 'true';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.classList.add('is-visible');
+      track.appendChild(clone);
+    });
+
+    return track;
+  }
+
+  function renderMarquee(filter) {
+    marqueeWrapper.querySelectorAll('.milestones-track').forEach((t) => t.remove());
+
+    const matching = sourceRows.filter((row) => {
+      const cat = row.dataset.achieveCat || '';
+      return filter === 'all' || cat === filter;
+    });
+
+    if (!matching.length) return;
+
+    if (matching.length >= 4) {
+      const mid = Math.ceil(matching.length / 2);
+      const row1 = matching.slice(0, mid);
+      const row2 = matching.slice(mid);
+      marqueeWrapper.appendChild(createTrack(row1, 'rtl'));
+      marqueeWrapper.appendChild(createTrack(row2, 'ltr'));
+    } else {
+      marqueeWrapper.appendChild(createTrack(matching, 'rtl'));
+    }
+  }
+
+  renderMarquee('all');
+
+  marqueeWrapper.addEventListener('pointerdown', () => marqueeWrapper.classList.add('is-paused'));
+  marqueeWrapper.addEventListener('pointerup', () => marqueeWrapper.classList.remove('is-paused'));
+  marqueeWrapper.addEventListener('pointercancel', () => marqueeWrapper.classList.remove('is-paused'));
+  marqueeWrapper.addEventListener('pointerleave', () => marqueeWrapper.classList.remove('is-paused'));
+  marqueeWrapper.addEventListener('touchstart', () => marqueeWrapper.classList.add('is-paused'), { passive: true });
+  marqueeWrapper.addEventListener('touchend', () => marqueeWrapper.classList.remove('is-paused'), { passive: true });
+  marqueeWrapper.addEventListener('touchcancel', () => marqueeWrapper.classList.remove('is-paused'), { passive: true });
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -429,20 +682,7 @@ function initAchievementFilters() {
         b.classList.toggle('active', active);
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-
-      rows.forEach((row) => {
-        const cat = row.dataset.achieveCat || '';
-        const show = filter === 'all' || cat === filter;
-        row.classList.remove('is-filtering-in');
-        if (show) {
-          row.classList.remove('is-hidden');
-          row.classList.add('is-visible');
-          void row.offsetWidth;
-          row.classList.add('is-filtering-in');
-        } else {
-          row.classList.add('is-hidden');
-        }
-      });
+      renderMarquee(filter);
     });
   });
 }
@@ -650,6 +890,8 @@ function initDetailModal() {
   const metaEl = document.getElementById('modal-meta');
   const titleEl = document.getElementById('modal-title');
   const subtitleEl = document.getElementById('modal-subtitle');
+  const imageWrapEl = document.getElementById('modal-image-wrap');
+  const imageEl = document.getElementById('modal-image');
   const bodyEl = document.getElementById('modal-body');
   const chipsEl = document.getElementById('modal-chips');
   const closingEl = document.getElementById('modal-closing');
@@ -659,11 +901,47 @@ function initDetailModal() {
 
   let lastTrigger = null;
 
+  function showModalElement(triggerEl) {
+    lastTrigger = triggerEl || document.activeElement;
+    modal.hidden = false;
+    root.classList.add('modal-open');
+    requestAnimationFrame(() => {
+      modal.classList.add('is-open');
+      closeBtn.focus();
+    });
+  }
+
+  function openGalleryModal(triggerEl) {
+    const src = triggerEl.dataset.lightboxSrc;
+    if (!src) return;
+    const title = triggerEl.dataset.lightboxTitle || 'Event Photo';
+    const caption = triggerEl.dataset.lightboxCaption || '';
+    const imgAlt = triggerEl.querySelector('img')?.getAttribute('alt') || title;
+
+    metaEl.innerHTML = '<span class="project-tag">Gallery</span>';
+    titleEl.textContent = title;
+    subtitleEl.textContent = caption;
+    if (imageWrapEl && imageEl) {
+      imageEl.src = src;
+      imageEl.alt = imgAlt;
+      imageWrapEl.hidden = false;
+    }
+    bodyEl.innerHTML = '';
+    chipsEl.innerHTML = '';
+    closingEl.textContent = '';
+
+    showModalElement(triggerEl);
+  }
+
   function openModal(id, triggerEl) {
     const data = MODAL_DATA[id];
     if (!data) return;
 
-    lastTrigger = triggerEl || document.activeElement;
+    if (imageWrapEl && imageEl) {
+      imageWrapEl.hidden = true;
+      imageEl.removeAttribute('src');
+    }
+
     metaEl.innerHTML = data.meta
       .map((m, i) => `<span class="${i === 0 ? 'project-tag' : 'year-tag'}">${m}</span>`)
       .join('');
@@ -694,12 +972,7 @@ function initDetailModal() {
 
     closingEl.textContent = data.closing || '';
 
-    modal.hidden = false;
-    root.classList.add('modal-open');
-    requestAnimationFrame(() => {
-      modal.classList.add('is-open');
-      closeBtn.focus();
-    });
+    showModalElement(triggerEl);
   }
 
   function closeModal() {
@@ -723,6 +996,12 @@ function initDetailModal() {
   }
 
   document.addEventListener('click', (e) => {
+    const galleryBtn = e.target.closest('.gallery-trigger');
+    if (galleryBtn) {
+      openGalleryModal(galleryBtn);
+      return;
+    }
+
     const detailBtn = e.target.closest('[data-modal-target]');
     if (detailBtn) {
       e.stopPropagation();
@@ -738,6 +1017,13 @@ function initDetailModal() {
 
   document.addEventListener('keydown', (e) => {
     if (modal.hidden) {
+      const galleryBtn = e.target.closest('.gallery-trigger');
+      if (galleryBtn && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openGalleryModal(galleryBtn);
+        return;
+      }
+
       const trigger = e.target.closest('.modal-trigger');
       if (trigger && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
@@ -865,7 +1151,7 @@ function initContactForm() {
     sendBtn.innerHTML = '<span>Sending...</span>';
 
     const payloadText =
-`Subject: ${subject}
+      `Subject: ${subject}
 From: ${name} <${email}>
 To: ${targetEmail}
 
@@ -888,7 +1174,9 @@ ${message}`;
             subject,
             message,
             _subject: `Portfolio Inquiry: ${subject}`,
-            _replyto: email
+            _replyto: email,
+            _captcha: 'false',
+            _template: 'table'
           })
         });
 
@@ -933,11 +1221,13 @@ ${message}`;
 
     const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
     const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
     window.location.href = mailtoUrl;
 
-    showStatus(
-      `Opening your email app to send to ${targetEmail} (message also copied to clipboard).`,
-      'success'
+    showStatusWithLinks(
+      `Ready to send to ${targetEmail} (message copied to clipboard). `,
+      gmailUrl,
+      mailtoUrl
     );
   });
 
@@ -968,6 +1258,34 @@ ${message}`;
     timer = setTimeout(() => {
       statusEl.className = 'form-status';
     }, 7000);
+  }
+
+  function showStatusWithLinks(msg, gmailUrl, mailtoUrl) {
+    if (timer) clearTimeout(timer);
+    statusEl.textContent = '';
+    statusEl.appendChild(document.createTextNode(msg));
+
+    const gmailLink = document.createElement('a');
+    gmailLink.href = gmailUrl;
+    gmailLink.target = '_blank';
+    gmailLink.rel = 'noopener noreferrer';
+    gmailLink.textContent = 'Open in Gmail';
+    gmailLink.style.color = 'var(--gold)';
+    gmailLink.style.fontWeight = '600';
+    gmailLink.style.marginRight = '10px';
+    statusEl.appendChild(gmailLink);
+
+    const mailLink = document.createElement('a');
+    mailLink.href = mailtoUrl;
+    mailLink.textContent = 'Open Email App';
+    mailLink.style.color = 'var(--gold)';
+    mailLink.style.fontWeight = '600';
+    statusEl.appendChild(mailLink);
+
+    statusEl.className = 'form-status show success';
+    timer = setTimeout(() => {
+      statusEl.className = 'form-status';
+    }, 12000);
   }
 }
 
